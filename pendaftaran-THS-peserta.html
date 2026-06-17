@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upgrade Karir THS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --toyota:#EB0A1E;
+    --toyota-dark:#B30815;
+    --ink:#15171A;
+    --ink-soft:#4A4F57;
+    --line:#E4E6EA;
+    --paper:#FFFFFF;
+    --bg:#F2F3F5;
+    --ok:#0A7C3A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(135deg,var(--toyota) 0%,var(--toyota-dark) 100%);
+    color:#fff;
+    overflow:hidden;
+    padding:56px 24px 120px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 38px);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-90px;bottom:-90px;
+    width:340px;height:340px;
+    border:42px solid rgba(255,255,255,.07);
+    border-radius:50%;
+  }
+  .hero-inner{max-width:880px;margin:0 auto;position:relative;z-index:2}
+  .brandbar{
+    display:flex;align-items:center;gap:14px;margin-bottom:46px;
+  }
+  .toyota-mark{flex-shrink:0}
+  .brandbar .org{
+    font-family:'Saira Condensed',sans-serif;
+    font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    font-size:14px;line-height:1.25;
+  }
+  .brandbar .org span{display:block;font-weight:500;opacity:.82;font-size:12px;letter-spacing:.04em}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.28);
+    padding:7px 15px;border-radius:100px;
+    font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    margin-bottom:24px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  h1{
+    font-family:'Saira Condensed',sans-serif;
+    font-weight:800;
+    font-size:clamp(38px,7vw,72px);
+    line-height:.98;
+    letter-spacing:-.01em;
+    text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  h1 em{font-style:normal;display:block;color:#FFD7DB;-webkit-text-stroke:1px #fff;color:transparent}
+  .lead{
+    font-size:clamp(15px,2.2vw,18px);
+    line-height:1.55;max-width:560px;opacity:.95;font-weight:400;
+  }
+  .stat-row{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
+  .stat .n{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:34px;line-height:1}
+  .stat .l{font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.8;margin-top:4px}
+
+  /* ---------- CARD ---------- */
+  .wrap{max-width:880px;margin:-78px auto 60px;padding:0 24px;position:relative;z-index:3}
+  .card{
+    background:var(--paper);
+    border-radius:18px;
+    box-shadow:0 24px 60px -24px rgba(20,23,26,.32);
+    overflow:hidden;
+  }
+  .card-head{
+    padding:30px 34px 24px;
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  }
+  .card-head h2{font-family:'Saira Condensed',sans-serif;font-size:26px;font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+  .card-head p{color:var(--ink-soft);font-size:13.5px;margin-top:5px;max-width:440px;line-height:1.5}
+  .num-badge{
+    font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:13px;
+    color:var(--toyota);border:2px solid var(--toyota);border-radius:8px;
+    padding:6px 11px;white-space:nowrap;letter-spacing:.04em;
+  }
+
+  form{padding:14px 34px 34px}
+  .field{padding:22px 0;border-bottom:1px solid var(--line)}
+  .field:last-of-type{border-bottom:none}
+  .field-top{display:flex;align-items:baseline;gap:12px;margin-bottom:11px}
+  .qno{
+    font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:15px;
+    color:#fff;background:var(--toyota);min-width:26px;height:26px;
+    display:flex;align-items:center;justify-content:center;border-radius:7px;flex-shrink:0;
+  }
+  label{font-weight:600;font-size:15.5px;display:block}
+  label .req{color:var(--toyota);margin-left:3px}
+  .hint{color:var(--ink-soft);font-size:12.5px;margin-top:3px;font-weight:400}
+
+  input,textarea,select{
+    width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+    background:#fff;border:1.6px solid var(--line);border-radius:10px;
+    padding:13px 15px;margin-top:12px;transition:border-color .15s,box-shadow .15s;
+  }
+  textarea{resize:vertical;min-height:96px;line-height:1.5}
+  input:focus,textarea:focus,select:focus{
+    outline:none;border-color:var(--toyota);box-shadow:0 0 0 4px rgba(235,10,30,.1);
+  }
+  input::placeholder,textarea::placeholder{color:#A9AEB6}
+
+  .submit-row{padding-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .btn{
+    font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:.03em;
+    text-transform:uppercase;color:#fff;background:var(--toyota);
+    border:none;border-radius:11px;padding:15px 36px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:10px;transition:background .15s,transform .1s;
+  }
+  .btn:hover{background:var(--toyota-dark)}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn svg{transition:transform .2s}
+  .btn:hover svg{transform:translateX(3px)}
+  .privacy{font-size:12px;color:var(--ink-soft);max-width:300px;line-height:1.45}
+
+  /* ---------- SUCCESS ---------- */
+  .done{text-align:center;padding:62px 34px}
+  .done .ring{
+    width:84px;height:84px;border-radius:50%;background:rgba(10,124,58,.1);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 22px;
+  }
+  .done h2{font-family:'Saira Condensed',sans-serif;font-size:30px;text-transform:uppercase;margin-bottom:10px}
+  .done p{color:var(--ink-soft);max-width:380px;margin:0 auto 26px;line-height:1.55}
+  .done .ghost{
+    background:none;border:1.6px solid var(--line);color:var(--ink);
+    font-family:'Inter';font-weight:600;font-size:14px;padding:11px 22px;border-radius:9px;cursor:pointer;
+  }
+  .done .ghost:hover{border-color:var(--toyota);color:var(--toyota)}
+
+  /* ---------- ADMIN ---------- */
+  .admin-link{
+    text-align:center;padding:22px;font-size:12.5px;color:var(--ink-soft);
+  }
+  .admin-link button{background:none;border:none;color:var(--toyota);font-weight:600;cursor:pointer;font-size:12.5px;text-decoration:underline}
+
+  .modal-bg{
+    display:none;position:fixed;inset:0;background:rgba(20,23,26,.55);z-index:50;
+    padding:24px;overflow-y:auto;
+  }
+  .modal-bg.open{display:block}
+  .modal{
+    background:#fff;max-width:1020px;margin:30px auto;border-radius:16px;overflow:hidden;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.4);
+  }
+  .modal-head{
+    background:var(--ink);color:#fff;padding:20px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .modal-head h3{font-family:'Saira Condensed',sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+  .modal-head .meta{font-size:13px;opacity:.75;margin-top:2px}
+  .modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .mbtn{font-family:'Inter';font-weight:600;font-size:13px;border:none;border-radius:8px;padding:9px 16px;cursor:pointer}
+  .mbtn.csv{background:var(--toyota);color:#fff}
+  .mbtn.csv:hover{background:var(--toyota-dark)}
+  .mbtn.close{background:rgba(255,255,255,.16);color:#fff}
+  .table-scroll{overflow-x:auto;max-height:60vh}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{
+    text-align:left;background:#F7F8F9;color:var(--ink-soft);font-weight:600;
+    padding:12px 14px;position:sticky;top:0;white-space:nowrap;border-bottom:2px solid var(--line);
+    font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;
+  }
+  td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+  td.wide{min-width:220px}
+  tbody tr:hover{background:#FCFCFD}
+  .empty-state{text-align:center;padding:60px 24px;color:var(--ink-soft)}
+
+  .loading{text-align:center;padding:50px;color:var(--ink-soft)}
+
+  footer{text-align:center;padding:30px 24px 50px;color:#9097A0;font-size:12px}
+  footer strong{color:var(--ink-soft)}
+
+  @media(max-width:560px){
+    .hero{padding:40px 20px 110px}
+    .brandbar{margin-bottom:34px}
+    form,.card-head{padding-left:22px;padding-right:22px}
+    .card-head{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brandbar">
+        <svg class="toyota-mark" width="66" height="44" viewBox="0 0 132 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Toyota">
+          <ellipse cx="66" cy="44" rx="61" ry="38" stroke="#fff" stroke-width="7"/>
+          <ellipse cx="66" cy="40" rx="14" ry="33" stroke="#fff" stroke-width="7"/>
+          <ellipse cx="66" cy="49" rx="46" ry="14" stroke="#fff" stroke-width="7"/>
+        </svg>
+        <div class="org">Perintis Perkasa Medan<span>Service Department · Jl. H. Adam Malik No. 11</span></div>
+      </div>
+
+      <div class="eyebrow"><span class="dot"></span>Program Pengembangan Karir Teknisi</div>
+      <h1>Naik Level<em>Mobile Service Technician</em></h1>
+      <p class="lead">Punya skill, mau berkembang, dan siap kerja lebih lincah di lapangan? Daftarkan minatmu untuk jadi bagian dari tim Mobile Service. Ini langkah pertama untuk naik kelas.</p>
+
+      <div class="stat-row">
+        <div class="stat"><div class="n">1</div><div class="l">Form, 4 Pertanyaan</div></div>
+        <div class="stat"><div class="n">±3</div><div class="l">Menit Isi</div></div>
+        <div class="stat"><div class="n">100%</div><div class="l">Terbuka Untuk Teknisi</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card" id="card">
+
+      <!-- FORM VIEW -->
+      <div id="formView">
+        <div class="card-head">
+          <div>
+            <h2>Formulir Pendaftaran Minat</h2>
+            <p>Isi sejujurnya. Data ini dipakai untuk menjaring kandidat tahap awal — belum ada penilaian, jadi santai aja.</p>
+          </div>
+          <div class="num-badge">4 LANGKAH</div>
+        </div>
+
+        <form id="regForm">
+          <div class="field">
+            <div class="field-top">
+              <span class="qno">1</span>
+              <div>
+                <label for="nama">Nama Lengkap<span class="req">*</span></label>
+                <div class="hint">Sesuai data karyawan.</div>
+              </div>
+            </div>
+            <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Santoso" required>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <span class="qno">2</span>
+              <div>
+                <label for="posisi">Posisi Saat Ini<span class="req">*</span></label>
+                <div class="hint">Jabatan/role kamu sekarang di bengkel.</div>
+              </div>
+            </div>
+            <input type="text" id="posisi" name="posisi" placeholder="Contoh: Teknisi General Repair" required>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <span class="qno">3</span>
+              <div>
+                <label for="alasan">Alasan Ingin Upgrade Karir<span class="req">*</span></label>
+                <div class="hint">Kenapa kamu tertarik jadi Mobile Service Technician?</div>
+              </div>
+            </div>
+            <textarea id="alasan" name="alasan" placeholder="Ceritakan motivasimu di sini..." required></textarea>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <span class="qno">4</span>
+              <div>
+                <label for="positif">Hal Positif Pada Diri Kamu<span class="req">*</span></label>
+                <div class="hint">Kelebihan, kebiasaan baik, atau nilai yang kamu bawa ke pekerjaan.</div>
+              </div>
+            </div>
+            <textarea id="positif" name="positif" placeholder="Contoh: Disiplin, cepat belajar hal baru, enak diajak komunikasi sama pelanggan..." required></textarea>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="btn" id="submitBtn">
+              Kirim Pendaftaran
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="privacy">Dengan mengirim, kamu setuju datamu dipakai untuk proses seleksi program Mobile Service.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- SUCCESS VIEW -->
+      <div id="doneView" style="display:none">
+        <div class="done">
+          <div class="ring">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#0A7C3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2 id="doneName">Pendaftaran Terkirim!</h2>
+          <p>Minatmu sudah tercatat. Tim Service akan meninjau dan menghubungi kandidat terpilih untuk tahap berikutnya. Tetap semangat di lapangan!</p>
+          <button class="ghost" id="againBtn">Daftarkan Orang Lain</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <strong>Perintis Perkasa Medan</strong> · TOYOTA Authorized Dealer · Service Department<br>
+    Internal use only — Program Upgrade Karir Mobile Service Technician
+  </footer>
+
+  <!-- ADMIN MODAL -->
+
+<script>
+  const STORE_KEY = 'mobile_service_signups';
+
+  // ---- storage helpers ----
+  async function loadAll(){
+    try{
+      const r = await window.storage.get(STORE_KEY);
+      return r && r.value ? JSON.parse(r.value) : [];
+    }catch(e){ return []; }
+  }
+  async function saveAll(list){
+    await window.storage.set(STORE_KEY, JSON.stringify(list));
+  }
+
+  // ---- form submit ----
+  const form = document.getElementById('regForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.firstChild.textContent = 'Menyimpan… ';
+
+    const entry = {
+      nama: document.getElementById('nama').value.trim(),
+      posisi: document.getElementById('posisi').value.trim(),
+      alasan: document.getElementById('alasan').value.trim(),
+      positif: document.getElementById('positif').value.trim(),
+      waktu: new Date().toISOString()
+    };
+
+    try{
+      const list = await loadAll();
+      list.push(entry);
+      await saveAll(list);
+      document.getElementById('doneName').textContent = 'Terima kasih, ' + entry.nama.split(' ')[0] + '!';
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('doneView').style.display = 'block';
+      form.reset();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }catch(err){
+      alert('Gagal menyimpan. Coba lagi sebentar ya.');
+    }finally{
+      submitBtn.disabled = false;
+      submitBtn.firstChild.textContent = 'Kirim Pendaftaran ';
+    }
+  });
+
+  document.getElementById('againBtn').addEventListener('click', ()=>{
+    document.getElementById('doneView').style.display = 'none';
+    document.getElementById('formView').style.display = 'block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
